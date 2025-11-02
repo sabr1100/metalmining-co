@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <title>MetalsMining.co</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="MetalsMining.co – Live Gold, Silver, Copper & Mineral News">
+  <meta property="og:description" content="Real-time prices, charts and headlines for precious and base metals.">
+  <meta property="og:image" content="https://yourdomain.com/img/og-card.jpg">
+  <meta property="og:url" content="https://yourdomain.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+</head><body>
+<header><h1><a href="index.html">MetalsMining.co</a></h1>
+<nav><a href="gold.html">Gold</a><a href="silver.html">Silver</a><a href="copper.html">Copper</a><a href="minerals.html">Other Minerals</a></nav>
+</header>
+<main><h2>Live precious & base metals news</h2><section id="news"></section></main>
+<footer>© <span id="yr"></span> MetalsMining.co – All rights reserved.</footer>
+<script src="js/news.js"></script>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body></html>:root{--bg:#111;--fg:#eee;--accent:#f0c40f;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Arial,sans-serif;}
+body{background:var(--bg);color:var(--fg);line-height:1.6;}
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;border-bottom:1px solid #333;}
+header h1 a{color:var(--accent);text-decoration:none;}
+nav a{margin-left:1.2rem;color:var(--fg);text-decoration:none;}
+nav a:hover{color:var(--accent);}
+main{max-width:900px;margin:2rem auto;padding:0 1rem;}fetch('https://api.rss2json.com/v1/api.json?rss_url=https://news.google.com/rss/search?q=gold OR silver OR copper OR mining')
+.then(r=>r.json()).then(d=>{
+  const news=document.getElementById('news');
+  (d.items||[]).slice(0,15).forEach(item=>{
+    const a=document.createElement('article');
+    a.innerHTML='<h3><a href="'+item.link+'" target="_blank">'+item.title+'</a></h3><small>'+new Date(item.pubDate).toLocaleString()+'</small><p>'+(item.description||'')+'</p>';
+    news.appendChild(a);
+  });
+});# MetalsMining.co – Dark Theme Live Site
+
+Live preview: https://your-username.github.io/metalmining-co  
+Dark theme, live headlines, charts, admin, feeds, push notifications.
+#news article{background:#1a1a1a;padding:1rem;margin-bottom:1rem;border-left:3px solid var(--accent);}
+#news h3{font-size:1.1rem;margin-bottom:.4rem;}
+#news a{color:var(--accent);}
+#news small{color:#999;}
+footer{text-align:center;padding:2rem 0;font-size:.8rem;color:#777;}
+@media(max-width:600px){header{flex-direction:column;align-items:flex-start;} nav a{margin:.3rem 0;display:block;}}
